@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simple Past Battle Quest</title>
+<style>
+:root{--pink:#ff7eb6;--pink2:#ffd1e6;--green:#c9f2d6;--green2:#8fdcab;--ink:#5b2a45}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:linear-gradient(160deg,#fff 0%,var(--pink2) 45%,var(--green) 100%);min-height:100vh;min-height:100dvh}
+#app{max-width:560px;margin:0 auto;padding:12px 14px 30px}
+.card{background:#fff;border:4px solid var(--pink);border-radius:22px;padding:16px;box-shadow:0 6px 0 var(--green2);margin-top:10px}
+h1{font-size:28px;margin:6px 0;text-align:center;color:#e0509a;text-shadow:2px 2px 0 var(--green)}
+h2{margin:6px 0;font-size:21px}
+.btn{display:block;width:100%;border:0;border-radius:16px;padding:14px;font-size:19px;font-weight:bold;font-family:inherit;color:#fff;background:var(--pink);box-shadow:0 5px 0 #d4568f;cursor:pointer;margin-top:10px}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #d4568f}
+.btn.green{background:var(--green2);box-shadow:0 5px 0 #5fb883;color:#17492b}
+.opt{background:#fff;color:var(--ink);border:3px solid var(--pink2);box-shadow:0 4px 0 var(--green2);text-align:left;font-size:18px}
+.opt.good{background:#b6f0c8;border-color:#4cbf7a}
+.opt.bad{background:#ffc2d9;border-color:#e0509a}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold}
+.bar{height:14px;background:#fff;border:3px solid var(--pink);border-radius:10px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--pink));transition:width .4s}
+.shield{font-size:22px;letter-spacing:2px}
+#hero{width:150px;height:170px;display:block;margin:0 auto}
+.jump{animation:jump .6s}
+.shake{animation:shake .5s}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-28px) rotate(-4deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#msg{min-height:44px;font-size:16px;margin-top:8px;text-align:center;font-weight:bold}
+.q{font-size:21px;line-height:1.4;margin:6px 0 4px}
+#mute{background:#fff;border:3px solid var(--pink);border-radius:12px;font-size:18px;padding:4px 10px;cursor:pointer}
+.hidden{display:none}
+img#cert{width:100%;border:4px solid var(--pink);border-radius:12px;background:#fff}
+.small{font-size:14px;text-align:center;margin-top:8px}
+</style></head><body><div id="app">
+<h1>🎀 Simple Past Battle Quest 🎀</h1>
+<svg id="hero" viewBox="0 0 150 170" xmlns="http://www.w3.org/2000/svg">
+ <!-- glider umbrella -->
+ <g id="glider" style="display:none"><path d="M10 40 Q75 -20 140 40 Q110 30 75 40 Q40 30 10 40Z" fill="#ff7eb6" stroke="#d4568f" stroke-width="3"/><path d="M75 40 L75 70" stroke="#d4568f" stroke-width="3"/></g>
+ <!-- backpack -->
+ <rect x="38" y="82" width="26" height="48" rx="10" fill="#8fdcab" stroke="#5fb883" stroke-width="3"/>
+ <!-- legs -->
+ <rect x="60" y="130" width="14" height="30" rx="6" fill="#ffd1e6" stroke="#d4568f" stroke-width="3"/>
+ <rect x="82" y="130" width="14" height="30" rx="6" fill="#ffd1e6" stroke="#d4568f" stroke-width="3"/>
+ <rect x="56" y="154" width="22" height="12" rx="6" fill="#fff" stroke="#d4568f" stroke-width="3"/>
+ <rect x="80" y="154" width="22" height="12" rx="6" fill="#fff" stroke="#d4568f" stroke-width="3"/>
+ <!-- body hoodie -->
+ <rect x="52" y="80" width="54" height="56" rx="16" fill="#c9f2d6" stroke="#5fb883" stroke-width="3"/>
+ <path d="M70 80 L79 100 L88 80" fill="#fff" stroke="#5fb883" stroke-width="2"/>
+ <!-- arm + pickaxe -->
+ <rect x="102" y="88" width="14" height="34" rx="7" fill="#c9f2d6" stroke="#5fb883" stroke-width="3" transform="rotate(-20 109 90)"/>
+ <line x1="120" y1="132" x2="128" y2="68" stroke="#b98a5e" stroke-width="5" stroke-linecap="round"/>
+ <path d="M108 70 Q128 52 148 70" fill="none" stroke="#ff7eb6" stroke-width="7" stroke-linecap="round"/>
+ <!-- head -->
+ <circle cx="79" cy="56" r="28" fill="#ffe3cf" stroke="#d4568f" stroke-width="3"/>
+ <!-- hair braids -->
+ <path d="M52 52 Q50 80 58 92" fill="none" stroke="#7a3b2e" stroke-width="8" stroke-linecap="round"/>
+ <path d="M106 52 Q108 80 100 92" fill="none" stroke="#7a3b2e" stroke-width="8" stroke-linecap="round"/>
+ <!-- cap -->
+ <path d="M50 50 Q52 22 79 22 Q106 22 108 50 Q79 40 50 50Z" fill="#ff7eb6" stroke="#d4568f" stroke-width="3"/>
+ <path d="M96 44 Q122 46 126 52 Q108 56 96 52Z" fill="#ff7eb6" stroke="#d4568f" stroke-width="3"/>
+ <text x="79" y="38" text-anchor="middle" font-size="14">★</text>
+ <!-- face -->
+ <circle cx="68" cy="60" r="4" fill="#5b2a45"/><circle cx="90" cy="60" r="4" fill="#5b2a45"/>
+ <circle cx="62" cy="68" r="5" fill="#ffb3d1" opacity=".8"/><circle cx="96" cy="68" r="5" fill="#ffb3d1" opacity=".8"/>
+ <path id="mouth" d="M70 70 Q79 78 88 70" fill="none" stroke="#5b2a45" stroke-width="3" stroke-linecap="round"/>
+</svg>
+
+<div id="start" class="card">
+ <h2>Ready, player? 🌸</h2>
+ <p style="font-size:18px;line-height:1.5">Answer 15 Simple Past questions. You have <b>3 shields</b> 🛡️🛡️🛡️. A wrong answer breaks one shield, but the game never stops! Finish the quest to win your <b>certificate</b> 🏆</p>
+ <button class="btn" id="go">▶ Start the Quest</button>
+ <p class="small">Turn the sound on 🔊 and tap to play. Works on iPhone and Android.</p>
+</div>
+
+<div id="play" class="card hidden">
+ <div class="top"><span id="prog">Question 1 / 15</span><span class="shield" id="sh"></span><button id="mute" aria-label="sound">🔊</button></div>
+ <div class="bar"><i id="pb"></i></div>
+ <div class="q" id="q"></div>
+ <div id="opts"></div>
+ <div id="msg"></div>
+ <button class="btn green hidden" id="next">Next ➜</button>
+</div>
+
+<div id="end" class="card hidden">
+ <h2 id="endt">Victory! 🏆</h2>
+ <p id="ends" style="font-size:18px"></p>
+ <p style="font-size:16px">Here is your certificate. Write your name on the line 💕</p>
+ <img id="cert" alt="Certificate">
+ <a id="dl" class="btn" download="my-certificate.png" style="text-align:center;text-decoration:none">⬇ Save my certificate</a>
+ <p class="small">iPhone: press and hold the picture, then tap "Save to Photos".</p>
+ <button class="btn green" id="again">🔁 Play again</button>
+</div>
+</div>
+<script>
+(function(){
+var QS=[
+["Yesterday I ___ to the park with my sister.",["go","went","goed","going"],1,"Go is irregular. The past is went."],
+["Amal ___ a new model plane last Saturday.",["buy","buys","bought","buyed"],2,"Buy is irregular. The past is bought."],
+["What ___ you do on Friday afternoon?",["did","do","does","done"],0,"Use did to ask a question about the past."],
+["We ___ TV last night.",["watch","watched","watchs","watching"],1,"Add -ed to regular verbs: watched."],
+["Did Rana take photos of the plane? Choose the short answer.",["Yes, she took.","Yes, she did.","Yes, she does.","Yes, she is."],1,"Short answer: Yes, she did."],
+["Choose the correct negative sentence.",["She didn't went to school.","She didn't go to school.","She not go to school.","She doesn't went to school."],1,"After didn't, use the base verb: go."],
+["He ___ a lovely cake for his mom.",["maked","make","makes","made"],3,"Make is irregular. The past is made."],
+["Put the words in order: saw / I / yesterday / a movie",["I saw a movie yesterday.","Saw I a movie yesterday.","I a movie saw yesterday.","Yesterday a movie I saw."],0,"Subject + verb + the rest: I saw a movie yesterday."],
+["What is the Simple Past of \"take\"?",["taked","took","taken","taking"],1,"Take becomes took."],
+["Which time word goes with the Simple Past?",["tomorrow","every day","last weekend","right now"],2,"Last weekend is a finished time in the past."],
+["Find the correct sentence.",["He buyed a toy.","He bought a toy.","He buy a toy yesterday.","He bought a toy tomorrow."],1,"Bought is the past of buy."],
+["I ___ my homework last night, so I was sad.",["don't do","didn't do","didn't did","not did"],1,"didn't + base verb: didn't do."],
+["Where ___ they go after school?",["did","do","does","are"],0,"Use did + base verb for past questions."],
+["___ you have a good weekend? Yes, I did!",["Do","Are","Did","Does"],2,"Start a past Yes/No question with Did."],
+["Put the words in order: didn't / We / play / games / last night",["We didn't play games last night.","We play didn't games last night.","Didn't we play games last night.","We games didn't play last night."],0,"We + didn't + play + games + time."]
+];
+var N=QS.length,i=0,shields=3,score=0,locked=false,muted=false,order=[];
+var $=function(id){return document.getElementById(id)};
+var AC=null;
+function ctx(){try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();}if(AC.state==="suspended")AC.resume();}catch(e){}return AC}
+function tone(f,t,d,type,v){if(muted)return;var a=ctx();if(!a)return;var o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;var s=a.currentTime+t;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||0.25,s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+0.05)}
+function sGood(){tone(660,0,.15,"triangle");tone(880,.1,.15,"triangle");tone(1175,.2,.3,"triangle")}
+function sBad(){tone(220,0,.2,"sawtooth",.15);tone(160,.15,.3,"sawtooth",.15)}
+function sClick(){tone(520,0,.08,"square",.1)}
+function sWin(){[523,659,784,1047,784,1047,1319].forEach(function(f,k){tone(f,k*.14,.25,"triangle",.28)})}
+function shuffle(a){a=a.slice();for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
+function hero(c){var h=$("hero");h.classList.remove("jump","shake");void h.offsetWidth;h.classList.add(c)}
+function drawSh(){var s="";for(var k=0;k<3;k++)s+=k<shields?"🛡️":"💔";$("sh").textContent=s}
+function show(id){["start","play","end"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)})}
+function start(){i=0;shields=3;score=0;order=shuffle(QS.map(function(_,k){return k}));$("glider").style.display="none";show("play");load()}
+function load(){locked=false;var q=QS[order[i]];$("prog").textContent="Question "+(i+1)+" / "+N;$("pb").style.width=(i/N*100)+"%";drawSh();$("q").textContent=q[0];$("msg").textContent="";$("next").classList.add("hidden");
+ var box=$("opts");box.innerHTML="";
+ shuffle(q[1].map(function(t,k){return {t:t,c:k===q[2]}})).forEach(function(o){var b=document.createElement("button");b.className="btn opt";b.textContent=o.t;b.onclick=function(){pick(b,o.c)};b.dataset.c=o.c?"1":"";box.appendChild(b)})}
+function pick(b,ok){if(locked)return;locked=true;ctx();var q=QS[order[i]];
+ Array.prototype.forEach.call($("opts").children,function(x){if(x.dataset.c)x.classList.add("good")});
+ if(ok){score++;b.classList.add("good");sGood();hero("jump");$("msg").textContent="⭐ Great job! "+q[3]}
+ else{b.classList.add("bad");shields=Math.max(0,shields-1);drawSh();sBad();hero("shake");$("msg").textContent="Oops! "+q[3]}
+ $("next").textContent=(i===N-1)?"Finish 🏆":"Next ➜";$("next").classList.remove("hidden")}
+function next(){sClick();i++;if(i>=N)finish();else load()}
+function finish(){$("pb").style.width="100%";show("end");sWin();$("glider").style.display="";hero("jump");
+ var stars=score>=13?3:score>=9?2:1;
+ $("endt").textContent="Victory! 🏆";
+ $("ends").textContent="Your score: "+score+" / "+N+"  "+"⭐".repeat(stars);
+ var url=cert(score,stars);$("cert").src=url;$("dl").href=url}
+function cert(sc,stars){var c=document.createElement("canvas");c.width=1200;c.height=850;var g=c.getContext("2d");
+ var gr=g.createLinearGradient(0,0,1200,850);gr.addColorStop(0,"#ffffff");gr.addColorStop(.5,"#ffe3f0");gr.addColorStop(1,"#d7f7e1");g.fillStyle=gr;g.fillRect(0,0,1200,850);
+ g.strokeStyle="#ff7eb6";g.lineWidth=14;g.strokeRect(30,30,1140,790);g.strokeStyle="#8fdcab";g.lineWidth=6;g.strokeRect(55,55,1090,740);
+ g.textAlign="center";g.fillStyle="#e0509a";g.font="bold 70px Georgia,serif";g.fillText("Certificate of Victory",600,170);
+ g.font="46px Arial";g.fillText("🏆  ⭐  🎀  ⭐  🏆",600,245);
+ g.fillStyle="#5b2a45";g.font="34px Georgia,serif";g.fillText("This certificate is proudly given to",600,325);
+ g.strokeStyle="#5b2a45";g.lineWidth=3;g.beginPath();g.moveTo(300,420);g.lineTo(900,420);g.stroke();
+ g.font="italic 24px Georgia,serif";g.fillStyle="#9b6b84";g.fillText("(write your name here)",600,455);
+ g.fillStyle="#5b2a45";g.font="34px Georgia,serif";g.fillText("for completing the Simple Past Battle Quest",600,530);
+ g.font="bold 44px Georgia,serif";g.fillStyle="#e0509a";g.fillText("Score: "+sc+" / "+N,600,600);
+ g.font="48px Arial";g.fillText("⭐".repeat(stars),600,665);
+ g.fillStyle="#5b2a45";g.font="italic 34px Georgia,serif";g.fillText("Amazing work, champion! Keep going!",600,725);
+ g.font="30px Georgia,serif";g.textAlign="right";g.fillText("Mrs. Ghada Elsayed",1110,780);
+ return c.toDataURL("image/png")}
+$("go").onclick=function(){ctx();sClick();start()};
+$("next").onclick=next;$("again").onclick=function(){sClick();start()};
+$("mute").onclick=function(){muted=!muted;$("mute").textContent=muted?"🔇":"🔊"};
+})();
+</script></body></html>
